@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import sys
 
+from experiments import START
 from replay import FENCE, MARK, block
 
 
@@ -27,13 +28,14 @@ def audit(path):
             _, i = block(lines, i)
             continue
         marker = MARK.match(line)
+        experiment = START.match(line)
         i += 1
-        if not marker or marker[1] not in ("file", "append", "edit"):
+        if not experiment and (not marker or marker[1] not in ("file", "append", "edit")):
             gaps[-1] += words(line)
             continue
         start = i
         bodies = []
-        for _ in range(2 if marker[1] == "edit" else 1):
+        for _ in range(2 if marker and marker[1] == "edit" else 1):
             body, i = block(lines, i)
             bodies.append(body)
         sizes = [sum(bool(row.strip()) for row in b.splitlines()) for b in bodies]
@@ -47,10 +49,10 @@ def audit(path):
     target = max(count * 10, sum(s[3] for s in steps) + 1)
     issues = []
     if total < target:
-        issues.append(f"chapter needs at least {target} prose words for these listings")
+        issues.append(f"review explanation density (guide: {target} words)")
     for j, (line, longest, size, _) in enumerate(steps):
         if longest > 25:
-            issues.append(f"L{line} split {longest}-line listing")
+            issues.append(f"L{line} consider splitting {longest}-line listing")
         if gaps[j] < 15:
             issues.append(f"L{line} explain the need before the change")
         if gaps[j + 1] < max(20, 4 * size):
@@ -61,7 +63,9 @@ def audit(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path, help="chapter or book directory")
-    path = parser.parse_args().path
+    parser.add_argument("--strict", action="store_true", help="fail on editorial warnings too")
+    args = parser.parse_args()
+    path = args.path
     chapters = sorted(path.glob("[0-9][0-9]-*.md")) if path.is_dir() else [path]
     if not chapters:
         parser.error("no numbered chapters found")
@@ -70,10 +74,11 @@ def main():
         try:
             summary, issues = audit(chapter)
         except (OSError, ValueError) as error:
+            failed = True
             summary, issues = "cannot audit", [str(error)]
         print(f"{chapter.name}: {summary}")
         if issues:
-            failed = True
+            failed |= args.strict
             print("  " + "; ".join(issues[:5]))
             if len(issues) > 5:
                 print(f"  plus {len(issues) - 5} further issues")

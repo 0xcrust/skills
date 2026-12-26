@@ -20,6 +20,12 @@ For example, instead of opening with “validate the shape of a chunk map”, te
 
 Answer the question before revealing the corresponding check. Four pieces give us four valid positions, 0 through 3. The count itself is already out of range. This motivates two distinct comparisons. Explain that a plausible list still says nothing about whether the peer has the promised data.
 
+## Take a short detour when the project hides the idea
+
+If unfamiliar machinery obscures the principle, leave the project briefly. Isolate one variable in a tiny independent experiment. Ask readers to predict a result, run it, interpret a surprise and name the rule. Mark scratch work visibly, give exact run instructions, and return to the project by identifying which line or design decision the experiment now explains. Never introduce a large second project.
+
+Give a plausible simpler solution a fair trial. Find the smallest counterexample, change one thing and compare the outcomes. Preserve the earlier behaviour with a test. If the prototype belongs to the reader's project, mark its edits and removal for replay. If it lives only in scratch space, leave it unmarked and verify it separately. Distinguish a teaching reconstruction from actual development history.
+
 ## Teach one change at a time
 
 Use headings that answer a reader's question. A file can take many steps. Repeat this sequence inside each chapter, with natural transitions instead of boilerplate labels.
@@ -46,9 +52,9 @@ Capture commands and results from the reconstructed state for that exact step. K
 
 ## Review before advancing
 
-The read-only `scripts/teaching.py` checks the standard replay format. Its editorial defaults are at least ten prose words per nonblank listing line across a chapter, more prose words than whitespace-separated listing tokens, and at most 25 nonblank lines per fence. It flags thin transitions before and after changes. An edit pair is one change. Both sides take space on the page. Headings, inline code, fenced output and code comments earn no prose credit.
+The read-only `scripts/teaching.py` checks the standard replay format. Its advisory thresholds are at least ten prose words per nonblank listing line across a chapter, more prose words than whitespace-separated listing tokens, and at most 25 nonblank lines per fence. It flags thin transitions before and after changes. An edit pair is one change. Both sides take space on the page. Headings, inline code, fenced output and code comments earn no prose credit.
 
-These are rough warning signs. A chapter can pass while teaching poorly. Inspect unmarked examples, output, diagrams and chapters without marked code manually. If a genuinely indivisible listing exceeds the limit, explain the exception and walk through it in smaller parts. Report any outstanding flags.
+Warnings are advisory by default. Use `--strict` to return a failure status for warnings during automated checks. Malformed fences always fail. A chapter can pass while teaching poorly. Inspect unmarked examples, output, diagrams and chapters without marked code manually. If a genuinely indivisible listing exceeds the limit, explain the exception and walk through it in smaller parts. Report any outstanding flags.
 
 - Hide the code. Can a beginner explain the problem, work the example and outline the next change from the preceding text? Add the missing reasoning where the reader first needs it.
 - Reveal the code. Can they trace actual values, explain unfamiliar syntax and predict what breaks if a key condition changes? If a section only paraphrases identifiers, rewrite it.

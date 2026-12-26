@@ -118,7 +118,6 @@ def main():
         with owner.open("x") as marker:
             marker.write(str(tree))
     tree.mkdir()
-    env = {**os.environ, "CARGO_TARGET_DIR": str(book / ".cache" / "target")}
     copied = []
     for ch in chapters:
         try:
@@ -139,6 +138,8 @@ def main():
         # A build must not supply missing snippets or modify the next chapter's inputs.
         with tempfile.TemporaryDirectory() as tmp:
             work = shutil.copytree(tree, pathlib.Path(tmp) / "project")
+            # Shared targets can reuse an earlier chapter’s test binary.
+            env = {**os.environ, "CARGO_TARGET_DIR": str(work.parent / "target")}
             if subprocess.run(cmd, shell=True, cwd=work, env=env).returncode:
                 sys.exit(f"FAIL {ch.name}: check failed: {cmd}")
         print(f"ok   {ch.name}", flush=True)

@@ -82,3 +82,9 @@ class ReplayTests(unittest.TestCase):
         (tree / "draft").write_text("keep")
         self.replay("--final", failure="unrecognized")
         self.assertEqual((tree / "draft").read_text(), "keep")
+
+    def test_build_targets_are_private_to_each_check(self):
+        self.first.write_text(self.first.read_text().replace(
+            "touch artifact", 'mkdir -p "$CARGO_TARGET_DIR" && touch "$CARGO_TARGET_DIR/stale"'))
+        self.configure('test ! -e "$CARGO_TARGET_DIR/stale"')
+        self.replay("--final")

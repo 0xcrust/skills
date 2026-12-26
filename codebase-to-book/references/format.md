@@ -68,3 +68,13 @@ A successful run prints nothing. If the first comparison fails, check whether th
 - `<!-- delete: path -->` removes a file. `<!-- copy: path -->` takes the same path from the snapshot. Both need visible instructions. For copies name the reader's companion file and destination. Neither consumes a block.
 - `check` overrides the default for one chapter. Show the command even when using the default. Keep shell commands on one line in markers.
 - Final comparison checks regular file paths and exact bytes. File modes, symlinks and submodules require separate handling. Explain any required permissions to readers. If source text uses different line endings or lacks a final newline, document any normalization of the teaching snapshot and report it explicitly.
+
+## Independent experiments
+
+For a reproducible one-file demonstration with stable output, follow [the sample](../examples/01-readings.md). In prose tell readers to use an empty scratch directory outside the project. Give three visible fenced blocks, each preceded by its own marker. Intervening explanation is welcome.
+
+1. `<!-- experiment: cut.py -->` before the full scratch file, using a plain filename.
+2. `<!-- run -->` before a single shell command that finishes within 60 seconds.
+3. `<!-- stdout -->` before the complete, captured standard output including its final newline.
+
+Project replay ignores these blocks. Run `python3 /path/to/skill/scripts/experiments.py BOOK_DIR` to list commands. Read the programs and commands first. Add `--run` only for trusted, authorised execution. Each run uses a fresh temporary working directory with local permissions. Compare variable output, multi-file demonstrations and intentional failures manually in a disposable copy. Record what was tested.

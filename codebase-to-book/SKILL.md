@@ -1,9 +1,13 @@
 ---
 name: codebase-to-book
-description: Write, continue or revise a project-based book that teaches entry-level developers to rebuild a repository from scratch. Use for build-along tutorials, next-chapter requests and expanding code-heavy chapters into guided lessons with complete runnable code. Skip ordinary repository tours, API references, and short explanations.
+description: Write, continue or revise a project-based technical textbook that teaches entry-level developers to rebuild a repository from scratch. Use for build-along tutorials, next-chapter requests and expanding code-heavy chapters into guided lessons with complete runnable code. Skip ordinary repository tours, API references, and short explanations.
+metadata:
+  version: "2.0"
 ---
 
 # Codebase to book
+
+Teach two things together. Readers learn to build this particular project and to reason about an engineering problem they will meet again elsewhere. Plan the route around discoveries the reader needs to make. Use the source as the destination.
 
 A reader starting in an empty directory should be able to build the agreed project using only the rendered chapters and explicitly supplied supporting files. Write an explanation-led book. The reader should be able to describe the solution before typing it and diagnose a mistake afterwards. Give explanation more space than code in every build chapter. Passing replay alone is insufficient.
 
@@ -17,7 +21,15 @@ Use the user's stated audience, scope and destination. Otherwise default to an e
 - Inspect setup scripts and checks before running them. Replay executes shell commands with local permissions. For untrusted code, obtain authorization or use an appropriate isolated environment. Never publish secrets or private data, including in captures. Substitute safe examples and disclose any resulting differences.
 - Run the baseline build and tests on a disposable copy. Record what passed, what already failed, and what requires unavailable services. Keep writing and verifying independent parts if blocked. Never claim an unrun check passed.
 
-## 2. Design the build
+## 2. Plan two connected curricula
+
+For every chapter pair a working capability with a transferable principle. Keep a compact table like this in the plan. Read down the first column for a coherent build and down the second for a coherent course. Reorder when either path needs unexplained prerequisites.
+
+| Working capability | Principle | Discovery | Evidence of learning |
+|---|---|---|---|
+| Read one sensor value | A read can end mid-value | Split a two-digit number | Predict what must survive a read |
+| Accept a stream of values | Separate framing from parsing | Move the split across every position | Recover identical values from different reads |
+| Bound pending input | A resource limit is part of the protocol | Remove every separator | Explain a safe policy for long log records |
 
 Trace a representative input from entry point to observable result through the actual source and tests. Read relevant project docs and history for intent. Separate documented reasons from your own interpretation. Never invent author motives.
 
@@ -34,17 +46,17 @@ Publish a linked table of contents in `00-introduction.md` with what readers wil
 
 ## 3. Write and verify each chapter
 
-Read [the replay format](references/format.md) and [the teaching guide](references/prose.md) before drafting. Resolve `scripts/replay.py` relative to this skill's directory. Use Python 3.9 or later.
+Before drafting, read [the voice guide](references/authorial-voice.md), [teaching guide](references/prose.md) and [replay format](references/format.md). Read [the sample chapter](examples/01-readings.md) once for pacing and depth. Adapt the method to the subject. Avoid reusing its wording or treating its structure as a template. Resolve `scripts/replay.py` relative to this skill's directory. Use Python 3.9 or later.
 
 1. Reopen the relevant source, previous reconstructed files and plan. Build and check the change in scratch space. Then draft the lesson in plain language first, with the problem, worked example and decisions in order. Insert each listing only where the reader has enough information to attempt it. Follow it immediately with a walkthrough. Use the [teaching guide](references/prose.md) for every step, including tests. Label temporary code and explain its limits.
-2. Show the exact command readers run and what proves the new behaviour works. Use the same command for replay. During drafting run `python3 /path/to/skill/scripts/replay.py BOOK_DIR --upto N --latest-only`. This reapplies all snippets through N and runs only N's check. Fix failures at their first cause. Inspect `BOOK_DIR/.replay` for the next chapter.
-3. Run `python3 /path/to/skill/scripts/teaching.py BOOK_DIR/NN-slug.md`. Resolve short explanations and oversized listings before proceeding. Split the lesson or teach missing reasoning. Never pad prose, hide listings in unmarked fences or drop code to pass. The [teaching guide](references/prose.md) explains the checks and the required manual review.
-4. Review rendered instructions without relying on hidden markers. Can the reader locate each change, explain a design decision, predict a failure and verify the result without opening the original source? Correct gaps before moving on.
+2. Verify scratch experiments independently with [the experiment procedure](references/format.md#independent-experiments). Show the exact command readers run and what proves the new behaviour works. Use the same command for replay. During drafting run `python3 /path/to/skill/scripts/replay.py BOOK_DIR --upto N --latest-only`. This reapplies all snippets through N and runs only N's check. Fix failures at their first cause. Inspect `BOOK_DIR/.replay` for the next chapter.
+3. Run `python3 /path/to/skill/scripts/teaching.py BOOK_DIR/NN-slug.md`. Investigate warnings. Keep a longer listing intact when the reader needs to see the whole control flow. Explain exceptions in the review notes. Split the lesson or teach missing reasoning. Never pad prose, hide listings in unmarked fences or drop code to pass. The [teaching guide](references/prose.md) explains the checks and the required manual review.
+4. Apply [the three editorial passes](references/editorial-review.md). Review rendered instructions without relying on hidden markers. Can the reader locate each change, explain a design decision, predict a failure and verify the result without opening the original source? Correct gaps before moving on.
 5. For long books update `notes/progress.md` with the last passing chapter, pending replacements, unresolved checks and next step. On resume verify the snapshot and replay through that chapter before continuing. Preserve depth in later chapters.
 
 ## 4. Finish
 
-Run both `python3 /path/to/skill/scripts/teaching.py BOOK_DIR` and `python3 /path/to/skill/scripts/replay.py BOOK_DIR --final`. Report teaching and execution results separately. Require passing checks for every build chapter and matching file paths and bytes within the declared scope. Audit copies, overrides and exclusions against the plan. Review any unsupported file properties separately. A successful replay cannot prove the prose is actionable or the checks exercise the right behaviour.
+Recheck all experiments and captions. Run both `python3 /path/to/skill/scripts/teaching.py BOOK_DIR` and `python3 /path/to/skill/scripts/replay.py BOOK_DIR --final`. Report teaching and execution results separately. Require passing checks for every build chapter and matching file paths and bytes within the declared scope. Audit copies, overrides and exclusions against the plan. Review any unsupported file properties separately. A successful replay cannot prove the prose is actionable or the checks exercise the right behaviour.
 
 Follow the introduction from a clean starting point. Check navigation, references, first uses of concepts, removal of temporary code, and that the last chapter demonstrates the complete user journey and runs the applicable baseline suite. Fix discrepancies and repeat affected checks.
 
