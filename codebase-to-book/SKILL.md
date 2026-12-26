@@ -1,15 +1,17 @@
 ---
 name: codebase-to-book
-description: Turn an existing repository or component into a multi-chapter developer book or tutorial series that teaches readers to rebuild it from scratch with incremental code, explanations, and runnable checkpoints. Use for build-along requests. Skip ordinary repository tours, API references, and short explanations.
+description: Write, continue or revise a project-based book that teaches entry-level developers to rebuild a repository from scratch. Use for build-along tutorials, next-chapter requests and expanding code-heavy chapters into guided lessons with complete runnable code. Skip ordinary repository tours, API references, and short explanations.
 ---
 
 # Codebase to book
 
-A reader starting in an empty directory should be able to build the agreed project using only the rendered chapters and explicitly supplied supporting files. Teach why each change matters. The teaching sequence need not match commit history.
+A reader starting in an empty directory should be able to build the agreed project using only the rendered chapters and explicitly supplied supporting files. Write an explanation-led book. The reader should be able to describe the solution before typing it and diagnose a mistake afterwards. Give explanation more space than code in every build chapter. Passing replay alone is insufficient.
+
+**Work one chapter at a time.** For a whole book, finish the teaching review and code checks before drafting the next chapter. For interactive learning or a single chapter request, stop after that chapter so the reader can try it. When revising an existing book, read the previous ending and next opening, audit the requested chapters first, and preserve the resulting program and existing links. The teaching sequence need not match commit history.
 
 ## 1. Establish the target
 
-Use the user's stated audience, scope and destination. Otherwise default to a developer familiar with the language basics but new to the project and domain, the whole repository, and a separate Markdown book folder. State assumptions. Ask only when the answer materially changes the work, such as choosing between independent products in a monorepo. Never silently shorten the scope.
+Use the user's stated audience, scope and destination. Otherwise default to an entry-level developer who understands variables, conditions, loops and functions but is new to the toolchain, advanced syntax, libraries and domain, the whole repository, and a separate Markdown book folder. State assumptions. Ask only when the answer materially changes the work, such as choosing between independent products in a monorepo. Never silently shorten the scope.
 
 - Preserve the original. Freeze the intended revision in a separate, clean snapshot before building. Record the revision, relevant local changes, prerequisites and tool versions in the introduction. Include required untracked inputs deliberately. Keep book output outside the snapshot.
 - Inspect setup scripts and checks before running them. Replay executes shell commands with local permissions. For untrusted code, obtain authorization or use an appropriate isolated environment. Never publish secrets or private data, including in captures. Substitute safe examples and disclose any resulting differences.
@@ -23,7 +25,8 @@ Plan backwards from that result. Start chapter 1 with the smallest useful path, 
 
 Keep a compact working plan in `notes/map.md` for substantial projects:
 
-- For each chapter record the reader's goal, prerequisite concepts, files changed, and command with its success condition.
+- For each chapter record the question it answers, a concrete example the reader can solve by hand, new concepts, files changed, and a check with its success condition. Track where each concept was explained and where the reader practised it. Merely seeing an import does not count.
+- Budget by teaching effort. If the plan needs hundreds of lines to introduce several ideas, split it into smaller runnable milestones before drafting. For example, teach the shape of messages and validate sample data locally before introducing a network connection.
 - Account for every target file. Track where it first appears and reaches its final form. Assign every temporary stub or simplification a removal chapter. Include tests, migrations, build scripts and handwritten configuration.
 - Reserve verbatim copies for supporting material such as lockfiles, binary assets, generated files and licences. Supply these in a companion folder with the same relative paths or give exact retrieval steps tied to the snapshot. Never hide implementation or tests behind a copy, generator or checkout.
 
@@ -33,14 +36,15 @@ Publish a linked table of contents in `00-introduction.md` with what readers wil
 
 Read [the replay format](references/format.md) and [the teaching guide](references/prose.md) before drafting. Resolve `scripts/replay.py` relative to this skill's directory. Use Python 3.9 or later.
 
-1. Reopen the relevant source, previous reconstructed files and plan. Write the next chapter against what readers actually have. Use complete small listings or precise edits. Label temporary code and explain its limits.
+1. Reopen the relevant source, previous reconstructed files and plan. Build and check the change in scratch space. Then draft the lesson in plain language first, with the problem, worked example and decisions in order. Insert each listing only where the reader has enough information to attempt it. Follow it immediately with a walkthrough. Use the [teaching guide](references/prose.md) for every step, including tests. Label temporary code and explain its limits.
 2. Show the exact command readers run and what proves the new behaviour works. Use the same command for replay. During drafting run `python3 /path/to/skill/scripts/replay.py BOOK_DIR --upto N --latest-only`. This reapplies all snippets through N and runs only N's check. Fix failures at their first cause. Inspect `BOOK_DIR/.replay` for the next chapter.
-3. Review rendered instructions without relying on hidden markers. Can the reader locate each change, explain a design decision, predict a failure and verify the result without opening the original source? Correct gaps before moving on.
-4. For long books update `notes/progress.md` with the last passing chapter, pending replacements, unresolved checks and next step. On resume verify the snapshot and replay through that chapter before continuing. Preserve depth in later chapters.
+3. Run `python3 /path/to/skill/scripts/teaching.py BOOK_DIR/NN-slug.md`. Resolve short explanations and oversized listings before proceeding. Split the lesson or teach missing reasoning. Never pad prose, hide listings in unmarked fences or drop code to pass. The [teaching guide](references/prose.md) explains the checks and the required manual review.
+4. Review rendered instructions without relying on hidden markers. Can the reader locate each change, explain a design decision, predict a failure and verify the result without opening the original source? Correct gaps before moving on.
+5. For long books update `notes/progress.md` with the last passing chapter, pending replacements, unresolved checks and next step. On resume verify the snapshot and replay through that chapter before continuing. Preserve depth in later chapters.
 
 ## 4. Finish
 
-Run `python3 /path/to/skill/scripts/replay.py BOOK_DIR --final`. Require passing checks for every build chapter and matching file paths and bytes within the declared scope. Audit copies, overrides and exclusions against the plan. Review any unsupported file properties separately. A successful replay cannot prove the prose is actionable or the checks exercise the right behaviour.
+Run both `python3 /path/to/skill/scripts/teaching.py BOOK_DIR` and `python3 /path/to/skill/scripts/replay.py BOOK_DIR --final`. Report teaching and execution results separately. Require passing checks for every build chapter and matching file paths and bytes within the declared scope. Audit copies, overrides and exclusions against the plan. Review any unsupported file properties separately. A successful replay cannot prove the prose is actionable or the checks exercise the right behaviour.
 
 Follow the introduction from a clean starting point. Check navigation, references, first uses of concepts, removal of temporary code, and that the last chapter demonstrates the complete user journey and runs the applicable baseline suite. Fix discrepancies and repeat affected checks.
 
