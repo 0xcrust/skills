@@ -14,7 +14,42 @@ That's a perfectly respectable set of readings. The little computer on the roof 
 
 Our job is to turn the incoming characters into a sequence of numbers. We'll build a small Python module that can do this even when the readings arrive a few characters at a time. You'll need Python 3.9 or later, a text editor and an empty project directory. The examples use a Unix shell. Run the project commands from that directory.
 
+When you see **create**, start a new file. **Append** adds to the end of an existing file. **Replace** swaps the first block for the second. Copy blank lines inside the listings too, including any above the first line of code, and end each file with a newline.
+
 You can leave the thermometer where it is. We'll reproduce the problem on the desk.
+
+### The whole job in six lines
+
+Let's see the instrument working under ideal conditions. In an empty scratch directory outside your project, create `desk.py`. Our simulated thermometer delivers the entire message at once. The `split` method cuts the message at every comma. The loop visits each resulting piece of text, which we'll call a field. For now we'll ignore empty fields and ask `int` to convert the others to numbers.
+
+<!-- experiment: desk.py -->
+
+~~~python
+message = "21,19,24,"
+values = []
+for field in message.split(","):
+    if field:
+        values.append(int(field))
+print(values)
+~~~
+
+Run the miniature reader in that scratch directory.
+
+<!-- run -->
+
+~~~sh
+python3 desk.py
+~~~
+
+<!-- stdout -->
+
+~~~text
+[21, 19, 24]
+~~~
+
+The empty square brackets gave us a list with no readings. Each call to `append` added a number to its end. You might wonder about the condition `if field`. Python treats an empty string as false. With a comma at the end of the message, there's an empty field after the last separator. We'll soon find out why ignoring every empty field is risky.
+
+We've just dealt with a whole morning's worth of data in one go. The computer on the roof has no idea when our morning ends. It keeps sending temperatures. What if we run the same little loop on each delivery as it arrives?
 
 ## 1.1 What did the program see?
 
@@ -45,7 +80,7 @@ For the rest of the chapter we'll work with text that has already been decoded i
 
 Try the following in a separate empty scratch directory. Leave the project directory alone for a moment. The experiment will deliberately make the mistake that gave us our rather dramatic weather report.
 
-Python strings have a method called `split`. Give it a separator and it hands back a list of the pieces between occurrences of that separator. What do you think it does with the bit after the last comma?
+This time we'll inspect the pieces from `split` before throwing anything away. What happens when the comma falls just outside a delivery?
 
 **Listing 1.1. Asking each delivery for its temperatures independently**
 
@@ -165,7 +200,7 @@ A successful run returns you to the prompt without printing anything. If Python 
 
 **Your turn.** Add the third row of table 1.1 to the end of the test. Pass the previous tail and a single comma to `separate`. Check both halves of its result. What type should the item in the list have?
 
-Compare your answer with listing 1.4. If you've already written it, keep one copy. Otherwise append these lines to `test_readings.py`.
+Compare your answer with listing 1.4. If you wrote a different version, replace your attempt with the printed one. Otherwise keep your matching copy. If you haven't written it yet, append these lines to `test_readings.py`.
 
 <!-- append: test_readings.py -->
 
@@ -292,7 +327,7 @@ We can use a `try` block to run the operation and an `except` block to inspect a
 
 **Listing 1.8. A plausible last digit must still be rejected**
 
-Append the answer to `test_readings.py`.
+If you tried the exercise in the file, replace your attempt with this code. Otherwise append the answer to `test_readings.py`.
 
 <!-- append: test_readings.py -->
 
@@ -382,3 +417,5 @@ Keep a separate tail for each independent stream. A digit from the roof has no b
 </details>
 
 The next time a program hands you a piece of data, ask who chose where it ends. On the roof, the person who chose the comma and the system that delivered the characters had quite different jobs. Our little reader works because it lets each of them do theirs.
+
+[Next chapter — A cold morning in the basement](02-two-stations.md)

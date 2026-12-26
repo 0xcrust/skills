@@ -12,6 +12,8 @@ The source path is relative to the book. A Git snapshot uses tracked files. Othe
 
 Use `00-introduction.md` for orientation only and `01-<slug>.md`, `02-<slug>.md` and so on for consecutive chapters. Run `--upto N` to check the entire prefix, adding `--latest-only` for faster drafting. Run `--final` for all chapters and source comparison.
 
+Before the first listing, teach the visible verbs used in the chapters. For example, “Create starts a new file. Append adds to its end. Replace swaps the first block for the second.” Explain how to preserve blank lines at the edges of a block and the required final newline. When the reader has attempted an exercise, say whether the printed solution replaces their work. Avoid asking them to paste a definition twice.
+
 ## Worked example
 
 HTML comments disappear in rendered Markdown. Give the operation and exact backticked path in visible prose immediately before each marker. Explain that readers create any missing parent directories. Leave a blank line after the marker. Unmarked blocks are ignored by replay.

@@ -42,7 +42,7 @@ Apply this to setup, configuration and tests too. Explain why a dependency enter
 
 Check the concept record before assigning work. On first encounter show the full solution and explain it. When a familiar pattern returns, give a **Your turn** task before revealing the answer. Specify the path, location, signature, constraints, example input and expected outcome. Teach any new ingredient first. Give a hint that points to an earlier step.
 
-Always follow the task with the complete marked solution and explain how to compare it with the reader's attempt. Tell readers who already solved it to compare instead of applying it twice. Use a prediction or debugging task when typing would be repetitive. Never defer required code to an exercise.
+Always follow the task with the complete marked solution and explain how to compare it with the reader's attempt. For a source-faithful checkpoint, tell readers to compare and replace their practice version with the printed solution if it differs. Keep one copy. Use a prediction or debugging task when typing would be repetitive. Never defer required code to an exercise.
 
 ## Close the loop
 
@@ -60,3 +60,15 @@ Warnings are advisory by default. Use `--strict` to return a failure status for 
 - Reveal the code. Can they trace actual values, explain unfamiliar syntax and predict what breaks if a key condition changes? If a section only paraphrases identifiers, rewrite it.
 - Follow the visible instructions without the source. Can they reconstruct the files, recognise success and diagnose a plausible mistake? Verify every answer follows from material already taught.
 - Cut filler, repeated introductions and jargon. Use the space for the hardest decision. Never shorten the walkthrough to fit an arbitrary chapter count.
+
+## Let readers investigate
+
+Choose the technique that answers the question at hand. Vary these across the book. Keep the story moving when an experiment or aside adds no new evidence.
+
+**Debugging.** Include a real investigation where two plausible causes could explain a symptom. In a disposable copy, reproduce it, shrink the input, and ask what observation would distinguish the causes. Inspect the first intermediate value where the result diverges. Change one thing, rerun the same input, then check a neighbouring case. Show the regression test that would have caught the mistake. Label a deliberately introduced fault. Keep it and any extra test outside the reconstructed project unless the source actually contains them. Explain pre-existing defects without quietly fixing the target.
+
+**Reading documentation.** When correctness depends on an unfamiliar API, let readers find the relevant guarantee for themselves. Name the question first. Link to the version used and walk through the signature, inputs, return value, error cases and the one clause that decides the design. Identify something the contract leaves unspecified. Test a prediction, then point to the exact branch that relies on the guarantee. One successful run cannot establish a universal promise.
+
+**Design notes.** At a consequential fork, compare two credible designs under the same workload. State the constraint, the cost paid by the chosen design, and a change that would make the other choice preferable. A short table helps when several costs interact. Distinguish evidence in the repository from teaching hypotheses. Avoid attributing motives without evidence.
+
+**History.** Include it only when a verified detail explains a constraint readers can still observe, such as compatibility with an older on-disk format. Link the original specification, issue or release note, then return to the exact bytes or decision affected. Leave out unsupported origin stories.

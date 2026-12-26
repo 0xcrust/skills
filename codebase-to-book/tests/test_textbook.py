@@ -22,8 +22,9 @@ class TextbookTests(unittest.TestCase):
         sample = ROOT / "examples/01-readings.md"
         self.assertEqual(audit(sample)[1], [])
         items = list(experiments(sample))
-        self.assertEqual(len(items), 1)
-        verify(*items[0])
+        self.assertEqual(len(items), 2)
+        for item in items:
+            verify(*item)
         cmd = apply(sample, self.tree, self.tree, [])
         self.assertEqual(sorted(p.name for p in self.tree.iterdir()), ["readings.py", "test_readings.py"])
         subprocess.run(cmd, shell=True, cwd=self.tree, check=True)
